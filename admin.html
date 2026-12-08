@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f7f2e8">
+  <title>Dapur Juragan — Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/catalog-data.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</head>
+<body class="admin-page">
+  <header class="admin-topbar">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">J</span><span class="brand-name">JURAGAN <b>ROTI CANAI</b></span></a>
+    <span class="admin-label"><span class="status-pip"></span> DAPUR / ADMIN</span>
+    <div id="admin-user-actions" hidden><span id="admin-email" class="admin-email"></span><button class="button button-outline" id="logout-button" type="button">Keluar</button></div>
+  </header>
+  <main class="admin-main">
+    <section class="admin-login-card" id="login-view">
+      <p class="eyebrow">AREA KHUSUS TIM</p>
+      <h1>Selamat datang<br><em>di dapur.</em></h1>
+      <p class="admin-login-copy">Masuk menggunakan akun admin yang sudah ditambahkan ke Supabase.</p>
+      <form id="login-form" class="admin-login-form">
+        <label for="email">Email admin</label>
+        <input id="email" name="email" type="email" autocomplete="username" required>
+        <label for="password">Kata sandi</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button class="button button-red button-full" type="submit">Masuk ke dapur <span aria-hidden="true">↗</span></button>
+      </form>
+      <p class="form-feedback" id="login-feedback" role="status"></p>
+      <p class="setup-hint" id="setup-hint"></p>
+    </section>
+
+    <section id="dashboard-view" hidden>
+      <div class="admin-heading">
+        <div><p class="eyebrow">RINGKASAN HARI INI</p><h1>Dashboard <em>dapur.</em></h1></div>
+        <button class="button button-outline" type="button" id="refresh-button">Muat ulang</button>
+      </div>
+      <p class="form-feedback" id="dashboard-feedback" role="status"></p>
+      <div class="metrics-grid" id="metrics-grid"></div>
+      <div class="admin-tabs" role="tablist" aria-label="Bagian dashboard">
+        <button type="button" class="admin-tab is-active" data-tab="orders" role="tab" aria-selected="true">Pesanan</button>
+        <button type="button" class="admin-tab" data-tab="products" role="tab" aria-selected="false">Menu &amp; produk</button>
+        <button type="button" class="admin-tab" data-tab="reviews" role="tab" aria-selected="false">Ulasan</button>
+      </div>
+      <section id="orders-view" class="admin-panel" aria-label="Daftar pesanan">
+        <div class="admin-panel-heading"><div><p class="eyebrow">MASUK DARI PELANGGAN</p><h2>Pesanan terbaru</h2></div><span class="panel-caption" id="orders-count"></span></div>
+        <div id="orders-list"></div>
+      </section>
+      <section id="products-view" class="admin-panel" aria-label="Kelola produk" hidden>
+        <div class="admin-panel-heading"><div><p class="eyebrow">ATUR KATALOG</p><h2>Menu &amp; produk</h2></div></div>
+        <div class="product-admin-layout">
+          <form id="product-form" class="product-form">
+            <input id="product-id" type="hidden">
+            <h3 id="product-form-title">Tambah menu</h3>
+            <label for="product-name">Nama menu</label><input id="product-name" maxlength="80" required>
+            <label for="product-description">Deskripsi</label><textarea id="product-description" maxlength="240" rows="3" required></textarea>
+            <div class="form-row">
+              <div><label for="product-price">Harga (Rp)</label><input id="product-price" type="number" min="1000" step="500" required></div>
+              <div><label for="product-kind">Jenis menu</label><select id="product-kind"><option value="main">Menu utama</option><option value="side">Side dish</option><option value="addon">Extra / topping</option><option value="drink">Minuman</option><option value="dessert">Dessert</option></select></div>
+            </div>
+            <div class="product-flavor-field" id="product-flavor-field"><label for="product-category">Rasa menu utama</label><select id="product-category"><option value="savory">Gurih</option><option value="sweet">Manis</option></select></div>
+            <label for="product-image">Path gambar atau URL</label><input id="product-image" maxlength="500" placeholder="assets/images/menu-placeholder.svg" required>
+            <label class="checkbox-label"><input id="product-featured" type="checkbox"> Tampilkan sebagai unggulan</label>
+            <label class="checkbox-label"><input id="product-available" type="checkbox" checked> Tersedia untuk dipesan</label>
+            <div class="form-row"><button class="button button-red" type="submit" id="save-product-button">Simpan menu</button><button class="button button-outline" type="button" id="cancel-edit-button" hidden>Batal</button></div>
+            <p class="form-feedback" id="product-feedback" role="status"></p>
+          </form>
+          <div class="product-admin-list" id="product-admin-list"></div>
+        </div>
+      </section>
+      <section id="reviews-view" class="admin-panel" aria-label="Moderasi ulasan" hidden>
+        <div class="admin-panel-heading"><div><p class="eyebrow">SUARA PELANGGAN</p><h2>Ulasan menu</h2></div><span class="panel-caption" id="reviews-count"></span></div>
+        <div id="reviews-list"></div>
+      </section>
+    </section>
+  </main>
+  <footer class="admin-footer"><a href="index.html">← Kembali ke toko</a><span>Juragan Roti Canai · Dapur</span></footer>
+</body>
+</html>

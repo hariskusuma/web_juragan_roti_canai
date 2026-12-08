@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f2e8">
+  <meta name="description" content="Jelajahi menu roti canai manis dan gurih dari Juragan Roti Canai.">
+  <title>Semua Menu — Juragan Roti Canai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/catalog-data.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/menu.js" defer></script>
+</head>
+<body class="menu-page">
+  <div class="announcement"><span>Gurih atau manis?</span><span class="announcement-dot"></span><span>Temukan favoritmu</span></div>
+  <header class="site-header menu-site-header">
+    <a class="brand" href="index.html" aria-label="Kembali ke beranda">
+      <span class="brand-mark" aria-hidden="true">J</span>
+      <span class="brand-name">JURAGAN <b>ROTI CANAI</b></span>
+    </a>
+    <nav class="main-nav" aria-label="Navigasi menu">
+      <a href="index.html">Beranda</a>
+      <a href="#all-menu" aria-current="page">Menu</a>
+      <a href="index.html#pesanan">Lacak pesanan</a>
+    </nav>
+    <a class="button button-dark header-cart" href="checkout.html">Keranjang <span class="cart-count" data-cart-count>0</span></a>
+  </header>
+  <main>
+    <section class="menu-hero page-wrap">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-line"></span> MENU LENGKAP</p>
+        <h1>Semua yang<br><em>bikin kepingin.</em></h1>
+      </div>
+      <p class="menu-hero-note">Pilih canai untuk sarapan, teman ngobrol, atau camilan sore. Cari, saring, lalu masukkan ke keranjang.</p>
+      <div class="menu-hero-index">GURIH<br>×<br>MANIS</div>
+    </section>
+    <section class="all-menu section-wrap" id="all-menu">
+      <div class="all-menu-toolbar">
+        <div class="category-pills" role="group" aria-label="Kategori menu">
+          <button type="button" class="filter-chip is-active" data-category="all" aria-pressed="true">Semua <span id="all-count">0</span></button>
+          <button type="button" class="filter-chip" data-category="savory" aria-pressed="false">Gurih</button>
+          <button type="button" class="filter-chip" data-category="sweet" aria-pressed="false">Manis</button>
+          <button type="button" class="filter-chip" data-category="addition" aria-pressed="false">Tambahan</button>
+          <button type="button" class="filter-chip" data-category="drink" aria-pressed="false">Minuman</button>
+          <button type="button" class="filter-chip" data-category="dessert" aria-pressed="false">Dessert</button>
+        </div>
+        <div class="menu-tools">
+          <label class="menu-search"><span aria-hidden="true">⌕</span><input id="menu-search" type="search" placeholder="Cari menu..." aria-label="Cari menu"></label>
+          <label class="sr-only" for="menu-sort">Urutkan menu</label>
+          <select id="menu-sort" class="menu-sort">
+            <option value="featured">Pilihan Juragan</option>
+            <option value="price-low">Harga terendah</option>
+            <option value="price-high">Harga tertinggi</option>
+            <option value="rating">Rating tertinggi</option>
+          </select>
+        </div>
+      </div>
+      <div class="menu-results-head"><p id="menu-result-count" aria-live="polite">Menyiapkan menu...</p><span><i></i> Rating dari pesanan selesai</span></div>
+      <div class="product-grid menu-product-grid" id="menu-grid" aria-live="polite"><p class="loading-note">Menyiapkan menu...</p></div>
+      <nav class="menu-pagination" id="menu-pagination" aria-label="Halaman menu" hidden>
+        <button type="button" class="pagination-button" data-page="previous">← Sebelumnya</button>
+        <p id="menu-page-label" aria-live="polite">Halaman 1 dari 1</p>
+        <button type="button" class="pagination-button" data-page="next">Selanjutnya →</button>
+        <label for="menu-page-size">Tampilkan
+          <select id="menu-page-size" aria-label="Jumlah menu per halaman">
+            <option value="10">10</option>
+            <option value="15">15</option>
+            <option value="20">20</option>
+          </select>
+          per halaman
+        </label>
+      </nav>
+      <div class="menu-end-note"><span>—</span> PILIH FAVORITMU, PESAN SAAT SIAP <span>—</span></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <a class="brand brand-footer" href="index.html"><span class="brand-mark" aria-hidden="true">J</span><span class="brand-name">JURAGAN <b>ROTI CANAI</b></span></a>
+    <p>Canai favoritmu, tinggal pilih dan pesan.</p>
+    <div class="footer-bottom"><span>© 2026 Juragan Roti Canai</span><a href="admin.html">Masuk dapur</a></div>
+    <small class="photo-credit">Foto: Sam Hidayat, Mk6aizsc, dan Sunnya343, Wikimedia Commons, CC BY-SA 4.0. <a href="ASSETS.md">Lihat atribusi</a>.</small>
+  </footer>
+  <a class="mobile-cart-bar" id="mobile-cart-bar" href="checkout.html" hidden>
+    <span><b id="mobile-cart-count">0 menu</b><small id="mobile-cart-total">Rp 0</small></span>
+    <strong>Lihat keranjang <i aria-hidden="true">↗</i></strong>
+  </a>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

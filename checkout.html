@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f2e8">
+  <title>Checkout — Juragan Roti Canai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/catalog-data.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/checkout.js" defer></script>
+</head>
+<body class="flow-page">
+  <header class="flow-header">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">J</span><span class="brand-name">JURAGAN <b>ROTI CANAI</b></span></a>
+    <div class="flow-steps" aria-label="Langkah pemesanan">
+      <span class="is-current"><b>01</b> Checkout</span><i></i><span><b>02</b> Pembayaran</span><i></i><span><b>03</b> Status</span>
+    </div>
+    <a class="flow-back" href="menu.html">← Kembali ke menu</a>
+  </header>
+  <main class="flow-main">
+    <div class="flow-title">
+      <p class="eyebrow">TINGGAL BEBERAPA LANGKAH</p>
+      <h1>Pesananmu, <em>caramu.</em></h1>
+      <p>Isi detail penerimaan pesanan. Pembayaran online belum aktif; tim akan menghubungi untuk konfirmasi.</p>
+    </div>
+    <div class="checkout-layout">
+      <form class="flow-card checkout-details" id="checkout-form">
+        <section class="flow-fieldset">
+          <div class="flow-section-title"><span>01</span><div><h2>Kontak</h2><p>Untuk konfirmasi pesanan</p></div></div>
+          <div class="input-grid">
+            <label>Nama<input name="name" maxlength="80" autocomplete="name" placeholder="Nama lengkap" required></label>
+            <label>Nomor WhatsApp<input name="phone" type="tel" maxlength="24" autocomplete="tel" placeholder="08xx xxxx xxxx" required></label>
+          </div>
+        </section>
+        <section class="flow-fieldset">
+          <div class="flow-section-title"><span>02</span><div><h2>Penerimaan</h2><p>Pilih cara pesanan sampai kepadamu</p></div></div>
+          <div class="choice-grid">
+            <label class="choice-card"><input type="radio" name="deliveryType" value="pickup" checked><span><b>Ambil sendiri</b><small>Ambil pesanan di toko</small></span><i>01</i></label>
+            <label class="choice-card"><input type="radio" name="deliveryType" value="delivery"><span><b>Delivery</b><small>Diantar ke alamatmu</small></span><i>02</i></label>
+          </div>
+          <label class="address-field" id="address-field" hidden>Alamat delivery<textarea name="address" maxlength="300" rows="3" placeholder="Nama jalan, nomor rumah, kecamatan"></textarea></label>
+        </section>
+        <section class="flow-fieldset">
+          <div class="flow-section-title"><span>03</span><div><h2>Catatan dapur</h2><p>Opsional, misalnya sambal dipisah</p></div></div>
+          <label class="full-label"><span class="sr-only">Catatan untuk dapur</span><textarea name="note" maxlength="240" rows="3" placeholder="Tulis catatan khusus di sini"></textarea></label>
+        </section>
+        <section class="payment-scaffold">
+          <div class="payment-scaffold-icon" aria-hidden="true">↗</div>
+          <div><p class="eyebrow">PEMBAYARAN</p><h2>Konfirmasi bersama tim</h2><p>Gateway pembayaran online belum dihubungkan. Setelah pesanan dibuat, admin akan mengonfirmasi cara pembayaran yang tersedia.</p></div>
+          <span class="scaffold-tag">BELUM OTOMATIS</span>
+        </section>
+        <p class="form-feedback" id="checkout-feedback" role="status"></p>
+        <button class="button button-red button-full checkout-submit" id="submit-order" type="submit" disabled>Buat pesanan <span aria-hidden="true">↗</span></button>
+        <p class="flow-legal">Dengan membuat pesanan, kamu mengizinkan nomor WhatsApp digunakan untuk keperluan konfirmasi pesanan ini.</p>
+      </form>
+      <aside class="flow-card order-summary">
+        <div class="summary-title"><div><p class="eyebrow">RINGKASAN</p><h2>Yang kamu pilih</h2></div><a href="menu.html">Tambah menu</a></div>
+        <div id="checkout-items"><p class="empty-admin">Memuat keranjang...</p></div>
+        <div class="summary-divider"></div>
+        <div class="summary-row"><span>Subtotal</span><b id="summary-subtotal">Rp 0</b></div>
+        <div class="summary-row"><span>Delivery</span><b id="summary-delivery">Ditentukan admin</b></div>
+        <div class="summary-row summary-total"><span>Total produk</span><b id="summary-total">Rp 0</b></div>
+        <p class="summary-fineprint">Biaya delivery, jika ada, akan dikonfirmasi sebelum pembayaran.</p>
+        <div class="summary-assurance"><span class="status-pip"></span><span>Harga produk diverifikasi ulang oleh database saat pesanan dibuat.</span></div>
+      </aside>
+    </div>
+  </main>
+  <footer class="flow-footer"><a href="index.html">Juragan Roti Canai</a><span>Checkout aman · detail pembayaran dikonfirmasi admin</span></footer>
+</body>
+</html>
