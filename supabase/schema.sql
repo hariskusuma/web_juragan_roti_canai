@@ -26,7 +26,7 @@ create table if not exists public.orders (
   address text not null default '' check (char_length(address) <= 300),
   note text not null default '' check (char_length(note) <= 240),
   total bigint not null check (total > 0),
-  payment_method text not null default 'manual' check (payment_method in ('manual')),
+  payment_method text not null default 'manual' check (payment_method in ('manual', 'demo')),
   payment_status text not null default 'unpaid' check (payment_status in ('unpaid', 'paid', 'refunded')),
   status text not null default 'pending' check (status in ('pending', 'preparing', 'ready', 'completed', 'cancelled')),
   created_at timestamptz not null default now(),
@@ -58,7 +58,11 @@ create table if not exists public.product_reviews (
 
 alter table public.orders
   add column if not exists payment_method text not null default 'manual'
-  check (payment_method in ('manual'));
+  check (payment_method in ('manual', 'demo'));
+alter table public.orders drop constraint if exists orders_payment_method_check;
+alter table public.orders
+  add constraint orders_payment_method_check
+  check (payment_method in ('manual', 'demo'));
 alter table public.orders
   add column if not exists payment_status text not null default 'unpaid'
   check (payment_status in ('unpaid', 'paid', 'refunded'));
@@ -87,6 +91,25 @@ drop trigger if exists products_set_updated_at on public.products;
 create trigger products_set_updated_at
 before update on public.products
 for each row execute function public.set_updated_at();
+
+create or replace function public.mark_demo_order_paid()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if new.payment_method = 'manual' then
+    new.payment_method := 'demo';
+    new.payment_status := 'paid';
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists orders_mark_demo_paid on public.orders;
+create trigger orders_mark_demo_paid
+before insert on public.orders
+for each row execute function public.mark_demo_order_paid();
 
 create or replace function public.is_admin()
 returns boolean
@@ -290,11 +313,7 @@ begin
         v_options_snapshot := v_options_snapshot || jsonb_build_object('additions', v_addon_snapshot);
       end if;
     elsif nullif(v_options->>'side_product_id', '') is not null
-      or case
-        when not (v_options ? 'addon_product_ids') then false
-        when jsonb_typeof(v_options->'addon_product_ids') is distinct from 'array' then true
-        else jsonb_array_length(v_options->'addon_product_ids') > 0
-      end then
+      or coalesce(v_options->'addon_product_ids', '[]'::jsonb) <> '[]'::jsonb then
       raise exception 'Modifikasi hanya tersedia untuk menu utama.';
     end if;
 

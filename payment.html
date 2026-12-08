@@ -26,18 +26,18 @@
   <main class="flow-main payment-main">
     <section class="payment-result-card">
       <div class="payment-result-icon" aria-hidden="true">✓</div>
-      <p class="eyebrow">PESANAN TERCATAT</p>
-      <h1>Satu langkah lagi<br><em>menuju canai.</em></h1>
+      <p class="eyebrow">KONFIRMASI PEMBAYARAN</p>
+      <h1><span id="payment-heading">Memeriksa pembayaran</span><br><em id="payment-heading-emphasis">pesananmu...</em></h1>
       <p class="payment-order-label">Kode pesanan</p>
       <div class="payment-code" id="payment-code">—</div>
       <div class="payment-total-row"><span>Total produk</span><b id="payment-total">—</b></div>
       <div class="payment-waiting">
         <span class="waiting-pulse"></span>
-        <div><b id="payment-status">Menunggu konfirmasi</b><p id="payment-message">Mengambil status pembayaran...</p></div>
+        <div><b id="payment-status">Memeriksa status pembayaran</b><p id="payment-message">Mengambil status pesanan...</p></div>
       </div>
       <div class="payment-explainer">
-        <h2>Pembayaran online belum diaktifkan</h2>
-        <p>Gateway belum dipilih dan dikonfigurasi. Admin akan menghubungi nomor WhatsApp yang kamu berikan untuk mengonfirmasi cara pembayaran. Jangan transfer ke rekening atau QR yang tidak diberikan resmi oleh Juragan Roti Canai.</p>
+        <h2>Ini hanya pembayaran simulasi</h2>
+        <p>Status berhasil digunakan untuk menyelesaikan demo checkout. Tidak ada uang yang ditarik atau ditransfer, dan pesanan ini bukan bukti transaksi sungguhan.</p>
       </div>
       <div class="payment-actions">
         <a class="button button-red" href="order.html">Lihat status pesanan <span aria-hidden="true">↗</span></a>
@@ -46,6 +46,6 @@
       <p class="auto-refresh-note" id="payment-refresh">Status diperiksa otomatis setiap 15 detik.</p>
     </section>
   </main>
-  <footer class="flow-footer"><a href="index.html">Juragan Roti Canai</a><span>Jika ada kendala, tunggu konfirmasi admin sebelum membayar.</span></footer>
+  <footer class="flow-footer"><a href="index.html">Juragan Roti Canai</a><span>Simulasi ini tidak memproses pembayaran sungguhan.</span></footer>
 </body>
 </html>

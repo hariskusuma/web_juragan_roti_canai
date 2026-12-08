@@ -80,7 +80,9 @@
       ? '<section class="order-reviews"><p class="eyebrow">PESANAN SELESAI</p><h3>Bagaimana canai pilihanmu?</h3>' +
         (reviews || '<p class="review-thanks">Terima kasih sudah berbagi pengalaman dengan Juragan Roti Canai.</p>') + '</section>'
       : "";
-    const payment = order.payment_status === "paid" ? "Dikonfirmasi" : "Menunggu konfirmasi admin";
+    const payment = order.payment_status === "paid"
+      ? order.payment_method === "demo" ? "Simulasi berhasil · tanpa transaksi nyata" : "Dikonfirmasi"
+      : "Menunggu konfirmasi admin";
     return '<div class="timeline-list">' + steps + '</div>' +
       '<div class="order-detail-lines"><div><span>Cara menerima</span><b>' + (order.delivery_type === "delivery" ? "Delivery" : "Ambil sendiri") + '</b></div><div><span>Pembayaran</span><b>' + payment + '</b></div><div><span>Total produk</span><b>' + app.formatPrice(order.total) + '</b></div></div>' +
       '<ul class="tracked-items">' + items + '</ul>' + reviewSection;

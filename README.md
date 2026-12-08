@@ -21,7 +21,7 @@ Jalankan server file statis dari root proyek, misalnya Live Server di VS Code, l
 4. Untuk pengujian lokal, masukkan **Project URL** dan **publishable key** (proyek lama mungkin menyebutnya `anon` key) ke `js/config.js`. Publishable key memang terlihat di browser; akses data dibatasi oleh RLS. Jangan menaruh `service_role` key, password database, atau kredensial rahasia di frontend/repository.
 5. Tambahkan domain GitHub Pages ke daftar URL yang diizinkan pada pengaturan Authentication Supabase jika diminta.
 
-Checkout memakai fungsi database yang menghitung ulang harga produk dan tambahan di server. Pembayaran online belum tersedia; pesanan memakai konfirmasi manual. Pelanggan hanya dapat membaca menu tersedia, mengirim pesanan tervalidasi, dan melacak pesanan menggunakan kode serta nomor telepon. Data kontak dan daftar pesanan tidak dapat dibaca secara publik.
+Checkout memakai fungsi database yang menghitung ulang harga produk dan tambahan di server. Pembayaran checkout adalah simulasi: pesanan demo langsung berstatus berhasil, tetapi tidak ada uang yang ditarik atau ditransfer. Ini bukan integrasi pembayaran sungguhan. Pelanggan hanya dapat membaca menu tersedia, mengirim pesanan tervalidasi, dan melacak pesanan menggunakan kode serta nomor telepon. Data kontak dan daftar pesanan tidak dapat dibaca secara publik.
 
 ## Deploy draf ke GitHub Pages
 
@@ -49,8 +49,8 @@ Rollback kode situs dilakukan dengan me-revert perubahan di GitHub lalu menjalan
 
 ## Catatan operasional
 
-- Admin mengelola produk, ketersediaan, status pesanan, status pembayaran manual, serta moderasi ulasan. Ulasan pelanggan hanya dapat dikirim untuk menu dalam pesanan selesai dan diverifikasi dengan kode pesanan serta nomor telepon.
+- Admin mengelola produk, ketersediaan, status pesanan, status pembayaran, serta moderasi ulasan. Pembayaran pesanan baru adalah simulasi dan otomatis berstatus berhasil; tidak ada transaksi uang nyata. Ulasan pelanggan hanya dapat dikirim untuk menu dalam pesanan selesai dan diverifikasi dengan kode pesanan serta nomor telepon.
 - Foto produk menerima path `assets/...` atau URL HTTPS. Di dashboard admin, ganti `assets/images/menu-placeholder.svg` dengan path atau URL foto pilihanmu. Foto pada bagian hero/cerita landing page adalah visual umum dan terpisah dari foto produk.
 - Status pesanan di admin diperbarui otomatis tiap 30 detik; halaman pembayaran/pelacakan mengecek tiap 15 detik.
-- Untuk penggunaan produksi, tambahkan perlindungan spam/rate limit pada endpoint pemesanan dan uji kebijakan akses setelah konfigurasi Supabase. Gateway pembayaran otomatis memerlukan provider dan kredensial sandbox pada fungsi server Supabase, bukan di frontend.
+- Jangan gunakan status simulasi ini untuk menerima pesanan atau pembayaran sungguhan. Untuk produksi, ubah alur checkout, tambahkan perlindungan spam/rate limit, dan integrasikan gateway melalui fungsi server Supabase; jangan pernah menaruh kredensial gateway di frontend.
 - Atribusi foto yang disertakan tersedia di [`ASSETS.md`](./ASSETS.md).
